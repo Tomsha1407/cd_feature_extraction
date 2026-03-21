@@ -26,7 +26,10 @@ def fetch_files(exam_ids: list[str], ftype: str, local_dir: str | Path, bucket=N
     for eid in exam_ids:
         file_path = local_dir / f"{eid}.{ftype}"
         if not file_path.exists():
-            blob = bucket.blob(f"did/raw/{eid}.{ftype}")
+            if ftype == 'ush5':
+                blob = bucket.blob(f"data/ush5/{eid}.ush5")
+            else:
+                blob = bucket.blob(f"did/raw/{eid}.{ftype}")
             blob.download_to_filename(str(file_path))
 
 def get_bucket():
@@ -36,4 +39,4 @@ def get_bucket():
 
 
 
-fetch_files(exam_ids=exp_name, ftype='raw', local_dir=Path("/home/tom_sharon/Projects/cd_feature_extraction/data"))
+fetch_files(exam_ids=exp_name, ftype='ush5', local_dir=Path("/home/tom_sharon/Projects/cd_feature_extraction/data"))
