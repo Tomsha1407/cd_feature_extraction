@@ -22,7 +22,7 @@ class DecoderBlock(nn.Module):
         super().__init__()
         self.up = nn.ConvTranspose3d(in_ch, out_ch, 2, stride=2)
         self.conv = nn.Sequential(
-            nn.Conv3d(in_ch, out_ch, 3, padding=1),
+            nn.Conv3d(in_ch + out_ch, out_ch, 3, padding=1),
             nn.ReLU(),
             nn.Conv3d(out_ch, out_ch, 3, padding=1),
             nn.ReLU()

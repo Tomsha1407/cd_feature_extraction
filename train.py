@@ -27,7 +27,7 @@ def set_seed(seed: int = 42):
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     # Pytorch >= 1.8: global deterministic ops flag
-    torch.use_deterministic_algorithms(True)
+    # torch.use_deterministic_algorithms(True)
     cv2.setRNGSeed(seed)
 
 def main(config_path):

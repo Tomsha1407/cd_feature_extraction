@@ -23,7 +23,7 @@ def recieved_inverse_scan_conversion(points_ji, rx_directions, rx_grid, stepsize
 
 def channel_to_element(channel_data: np.ndarray, ch2el: np.ndarray) -> np.ndarray:
     """
-    Convert channel data to element data using the channel-to-element mapping.
+     Convert channel data to element data using the channel-to-element mapping.
     """
     if channel_data.dtype != np.complex64:
         channel_data = (channel_data[..., 0].astype(np.float32) + 1j * channel_data[..., 1].astype(np.float32)).astype(np.complex64)
@@ -32,7 +32,12 @@ def channel_to_element(channel_data: np.ndarray, ch2el: np.ndarray) -> np.ndarra
     s_valid, shot_valid, el_valid = np.where(ch2el >= 0)
     new_el_idx = ch2el[s_valid, shot_valid, el_valid].astype(int)
     
-    element_data[s_valid, :, shot_valid, new_el_idx, :] = channel_data[s_valid, :, shot_valid, el_valid, :]
+    #original
+    # element_data[s_valid, :, shot_valid, new_el_idx, :] = channel_data[s_valid, :, shot_valid, el_valid, :]
+    # element_data[s_valid, :, shot_valid, new_el_idx] = channel_data[s_valid, :, shot_valid, el_valid]
+    element_data[:, shot_valid, new_el_idx, :] = channel_data[:, shot_valid, el_valid, :] # i took only 1 stream out of 6.
+    #prev
+    # element_data[s_valid, shot_valid, new_el_idx, :] = channel_data[s_valid, shot_valid, el_valid, :]
     return element_data
 
 

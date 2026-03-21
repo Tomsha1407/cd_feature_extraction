@@ -71,21 +71,21 @@ class CDDataset(Dataset):
             iqdata = iqdata[:,:,:self.nt]
             fd = fd[:,:self.nt]
         # # Transpose to (tx, rx, nt)
-        # iqdata = iqdata.transpose(1, 0, 2)
-        # # Convert to real/imag channels
-        # real_part = iqdata.real.astype(np.float32)
-        # imag_part = iqdata.imag.astype(np.float32)
-        # data_tensor = torch.stack([torch.tensor(real_part), torch.tensor(imag_part)], dim=0)
-        # # Normalize per sample
-        # data_tensor = (data_tensor - data_tensor.mean(dim=[1,2,3], keepdim=True)) / (data_tensor.std(dim=[1,2,3], keepdim=True) + 1e-8)
-        # del tmp_ch_data
+        iqdata = iqdata.transpose(1, 0, 2)
+        # Convert to real/imag channels
+        real_part = iqdata.real.astype(np.float32)
+        imag_part = iqdata.imag.astype(np.float32)
+        data_tensor = torch.stack([torch.tensor(real_part), torch.tensor(imag_part)], dim=0)
+        # Normalize per sample
+        data_tensor = (data_tensor - data_tensor.mean(dim=[1,2,3], keepdim=True)) / (data_tensor.std(dim=[1,2,3], keepdim=True) + 1e-8)
+        del tmp_ch_data
         del iqdata_full
         del ch_data
         del data
         del channel_data_list
         del element_data_from_CD
-        # return data_tensor
-        return self.data[idx]
+        return data_tensor
+        # return self.data[idx]
 
 
 # def custom_collate(batch): # for custom preprocessing of batch data if needed
